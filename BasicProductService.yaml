@@ -1,3 +1,6 @@
+spring:
+  application:
+    name: BasicProductService
 server:
   port: 8085
 
