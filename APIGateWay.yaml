@@ -1,3 +1,21 @@
+spring:
+  application:
+    name: APIGateWay
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: BasicOrderService
+              uri: lb://BasicOrderService
+              predicates:
+                - Path=/order/**
+
+            - id: BasicProductService
+              uri: lb://BasicProductService
+              predicates:
+                - Path=/product/**
 server:
   port: 8087
 
